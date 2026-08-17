@@ -1,0 +1,24 @@
+Windows Registry Editor Version 5.00
+
+; 允许 Photoshop 加载未签名的 CEP 扩展（当前颜色同步 调试模式）
+; 双击本文件并选“是”即可导入，然后重启 Photoshop。
+; 覆盖 CSXS.8 ~ CSXS.13，兼容 Photoshop CC 2019 ~ 2025 全系列（v20 ~ v26）。
+; v21 / Photoshop 2020 对应 CSXS.9，已被包含。
+
+[HKEY_CURRENT_USER\Software\Adobe\CSXS.8]
+"PlayerDebugMode"="1"
+
+[HKEY_CURRENT_USER\Software\Adobe\CSXS.9]
+"PlayerDebugMode"="1"
+
+[HKEY_CURRENT_USER\Software\Adobe\CSXS.10]
+"PlayerDebugMode"="1"
+
+[HKEY_CURRENT_USER\Software\Adobe\CSXS.11]
+"PlayerDebugMode"="1"
+
+[HKEY_CURRENT_USER\Software\Adobe\CSXS.12]
+"PlayerDebugMode"="1"
+
+[HKEY_CURRENT_USER\Software\Adobe\CSXS.13]
+"PlayerDebugMode"="1"

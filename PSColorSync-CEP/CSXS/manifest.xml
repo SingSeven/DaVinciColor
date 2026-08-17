@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<ExtensionManifest Version="9.0" ExtensionBundleId="com.colorsync.cep" ExtensionBundleVersion="1.0.0" ExtensionBundleSymbolName="当前颜色同步">
+  <ExtensionList>
+    <Extension Id="com.colorsync.cep.panel" Version="1.0.0"/>
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <!-- 覆盖 Photoshop CC 全系列 (v13 ~ 99.9)，2020(v21) 及以后均适用 -->
+      <Host Name="PHXS" Version="[13.0,99.9]"/>
+      <Host Name="PHSP" Version="[13.0,99.9]"/>
+    </HostList>
+    <LocaleList>
+      <Locale Code="All"/>
+    </LocaleList>
+    <RequiredRuntimeList>
+      <!-- PS2025 自带 CEP 13；9.0 为向下兼容的安全下限 -->
+      <RequiredRuntime Name="CSXS" Version="9.0"/>
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="com.colorsync.cep.panel">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./index.html</MainPath>
+          <ScriptPath>./host/index.jsx</ScriptPath>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>当前颜色同步</Menu>
+          <Geometry>
+            <Size>
+              <Height>260</Height>
+              <Width>260</Width>
+            </Size>
+            <MinSize>
+              <Height>160</Height>
+              <Width>160</Width>
+            </MinSize>
+            <MaxSize>
+              <Height>700</Height>
+              <Width>700</Width>
+            </MaxSize>
+          </Geometry>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>
