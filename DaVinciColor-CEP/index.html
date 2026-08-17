@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>星柒七简易配色v1.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 顶部标签栏 -->
+  <div id="tabs">
+    <button class="tab-btn active" data-tab="schemes">配色</button>
+    <button class="tab-btn" data-tab="library">色库</button>
+    <button class="tab-btn" data-tab="history">历史</button>
+    <span class="tabs-spacer"></span>
+  </div>
+
+  <!-- ====================== 配色 ====================== -->
+  <section class="tab-panel" id="tab-schemes">
+    <!-- 标题栏 -->
+    <div class="schemes-header">
+      <div class="current-color-circle" id="currentColorCircle" title="当前主色"></div>
+      <span class="title">关联配色</span>
+    </div>
+
+    <!-- 色相环 + 饱和度/明度方块 -->
+    <div class="color-wheel-area">
+      <div class="hue-ring" id="hueRing">
+        <div class="hue-thumb" id="hueThumb"></div>
+      </div>
+      <div class="sv-square" id="svSquare">
+        <div class="sv-thumb" id="svThumb"></div>
+      </div>
+    </div>
+
+    <!-- 模式切换 + HEX -->
+    <div class="mode-hex-row">
+      <button class="mode-btn active" id="modeSwatch" title="色板模式">▦</button>
+      <button class="mode-btn" id="modeGradient" title="渐变模式">▶</button>
+      <span class="hex-label">#</span>
+      <input type="text" id="mainHex" value="FF0000" maxlength="6" spellcheck="false" />
+    </div>
+
+    <!-- 滑块模式切换 -->
+    <div class="slider-mode-tabs" id="sliderModeTabs">
+      <button class="slider-mode-btn active" data-mode="rgb">RGB</button>
+      <button class="slider-mode-btn" data-mode="hsb">HSB</button>
+      <button class="slider-mode-btn" data-mode="cmyk">CMYK</button>
+      <button class="slider-mode-btn" data-mode="lab">Lab</button>
+      <button class="slider-mode-btn" data-mode="web">Web</button>
+    </div>
+
+    <!-- 动态滑块 -->
+    <div class="sliders" id="sliders"></div>
+
+    <!-- 方案预览条 -->
+    <div class="scheme-strip" id="schemeStrip"></div>
+
+    <!-- 底部工具栏 -->
+    <div class="bottom-toolbar">
+      <button id="toolInvert" title="反相">◐</button>
+      <button id="toolPick" title="吸取 PS 前景色">🎨</button>
+    </div>
+
+    <!-- 关联配色分组 -->
+    <div class="scheme-groups">
+      <div class="group-input">
+        <input type="text" id="groupName" placeholder="输入配色命名" spellcheck="false" />
+        <button id="addGroup">+ 添加</button>
+      </div>
+      <div id="groupsList" class="groups-list">
+        <!-- 主色 / 副色 / 元素 由 JS 渲染 -->
+      </div>
+    </div>
+
+    <!-- 保存到色库 -->
+    <div class="scheme-footer">
+      <input type="text" id="saveSchemeName" class="save-name-input" placeholder="输入保存到色库的名称" spellcheck="false" />
+      <button id="saveScheme" class="save-btn">保存到色库</button>
+    </div>
+
+    <div class="apply-row">
+      <button id="applyScheme" class="primary">应用到选中图层</button>
+      <span id="layerHint" class="hint">未选择图层</span>
+    </div>
+    <div class="tip">左键色块=前景色　右键=背景色</div>
+  </section>
+
+  <!-- ====================== 色库 ====================== -->
+  <section class="tab-panel hidden" id="tab-library">
+    <div class="lib-search">
+      <input id="libSearch" type="text" placeholder="搜索配色方案…" spellcheck="false" />
+    </div>
+    <div id="paletteList" class="palette-list"></div>
+  </section>
+
+  <!-- ====================== 历史 ====================== -->
+  <section class="tab-panel hidden" id="tab-history">
+    <div id="swatches" class="layout-vertical"></div>
+    <div id="toolbar">
+      <button id="btnAdd" class="tool" title="记录当前颜色">＋</button>
+      <button id="btnLayout" class="tool" title="切换横排 / 竖排">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M2 1h10v2H2V1zm0 5h10v2H2V6zm0 5h10v2H2v-2z"/></svg>
+      </button>
+      <button id="btnClear" class="tool" title="清空历史（保留固定色）">✕</button>
+    </div>
+  </section>
+
+  <!-- 底部当前颜色：前景 + 背景 -->
+  <div id="current-colors">
+    <div class="color-box" id="current-fg" title="当前前景色"></div>
+    <div class="color-box" id="current-bg" title="当前背景色"></div>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="data/palettes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
